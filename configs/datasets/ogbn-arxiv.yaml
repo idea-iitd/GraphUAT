@@ -1,0 +1,10 @@
+# OGB public split, an exception to App. G.2's 3:3:4.
+data:
+  dataset: ogbn-arxiv
+  split: public
+student:
+  model:
+    radial_layers: 5
+attribution:
+  feature:
+    k: 10  # Table 2, footnote 2: ogbn-arxiv has only 128 features

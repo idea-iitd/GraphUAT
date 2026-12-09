@@ -1,0 +1,39 @@
+# GPN student. K and num_layers are copied from the teacher, because the student's
+# receptive field must equal the teacher's (Sec. 3.1).
+run:
+  job: train
+  experiment_name: models
+  save_model: true
+  log: false
+data:
+  split_no: 1
+  root: ./data
+model:
+  model_name: GPN
+  dim_hidden: 64
+  dropout_prob: 0.5
+  add_self_loops: true
+  maf_layers: 0
+  gaussian_layers: 0
+  use_batched_flow: true
+  loss_reduction: sum
+  flow_weight_decay: 0.0
+  # flow warmup: encoder warmup collapsed 5/8 CoraML students through premature early stopping
+  pre_train_mode: flow
+  alpha_evidence_scale: latent-new
+  alpha_teleport: 0.1
+  dim_latent: 16
+  radial_layers: 10
+  # Sec. 3.2: (1 - omega) prediction matching - lambda_reg entropy + omega alignment
+  omega: 0.5
+  lambda_reg: 0.0001  # App. G.2
+training:
+  epochs: 100000
+  stopping_mode: default
+  stopping_patience: 50
+  stopping_restore_best: true
+  stopping_metric: val_CE_teacher
+  stopping_minimize: true
+  warmup_epochs: 5
+  lr: 0.01
+  weight_decay: 0.001

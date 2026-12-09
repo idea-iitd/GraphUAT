@@ -1,0 +1,31 @@
+# Bayesian GCN teacher (§4.4), selected with --teacher BayesianGCN. Dataset files in configs/datasets/
+# override these values.
+run:
+  job: train
+  experiment_name: models
+  save_model: true
+  log: false
+data:
+  split_no: 1
+  root: ./data
+model:
+  model_name: BayesianGCN
+  num_layers: 2
+  dim_hidden: 64        # App. G.2
+  bayesian_samples: 20  # weight samples per training step
+  # scale-mixture prior
+  pi: 0.75
+  sigma_1: 1.0
+  sigma_2: 1.0e-06
+  # every measurement after training uses one fixed, seeded set of weight samples
+  bayesian_eval_samples: 100
+  bayesian_eval_seed: 7
+training:
+  epochs: 100000
+  stopping_mode: default
+  stopping_patience: 50
+  stopping_restore_best: true
+  stopping_metric: val_CE
+  stopping_minimize: true
+  lr: 0.01
+  weight_decay: 0.0

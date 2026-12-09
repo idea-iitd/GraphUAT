@@ -1,0 +1,24 @@
+# GCN teacher. Dataset files in configs/datasets/ override these values.
+run:
+  job: train
+  experiment_name: models
+  save_model: true
+  log: false
+data:
+  split_no: 1
+  root: ./data
+model:
+  model_name: GCN
+  num_layers: 2
+  dim_hidden: 64
+  dropout_prob: 0.8
+  dropout_prob_adj: 0.0
+training:
+  epochs: 100000
+  stopping_mode: default
+  stopping_patience: 50
+  stopping_restore_best: true
+  stopping_metric: val_CE
+  stopping_minimize: true
+  lr: 0.01
+  weight_decay: 0.0001

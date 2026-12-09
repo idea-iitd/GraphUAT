@@ -1,0 +1,13 @@
+# Attribution settings. Dataset files in configs/datasets/ override these under `attribution:`.
+# Feature: Sec. 3.3 and 4.3.1. Network: Sec. 3.4 and 4.3.2.
+feature:
+  k: 100              # Table 2: features replaced per node
+  fraction: 0.25      # uncertain = top 25% of test nodes, certain = bottom 25%, by feature-level u
+  max_uncertain: 1000 # cap on the uncertain set, for the large datasets
+  max_baselines: 1000 # DeepSHAP baselines per class
+  seed: 7             # draws the random-k features
+network:
+  k: 10               # Table 3: at most k attributed neighbours removed, k random ones
+  fraction: 0.25      # uncertain = top 25% of test nodes, by network-level u
+  max_uncertain: 1000 # cap on the uncertain set, for the large datasets
+  seed: 7             # draws the random-k neighbours

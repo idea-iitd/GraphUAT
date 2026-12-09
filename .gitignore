@@ -1,0 +1,14 @@
+/data/
+/runs/
+/.venv/
+
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+/CLAUDE.md
+
+/scripts/make_paper_tables.py
+/scripts/summarize_alignment.py

@@ -1,0 +1,8 @@
+# App. G.2: 3:3:4 per class. Fractions apply sequentially to the nodes left by the previous
+# split, so 0.3, 3/7 and 1.0 give 30/30/40 (3/7 of the remaining 70% is 30%).
+data:
+  dataset: CoauthorCS
+  split: random
+  train_samples_per_class: 0.3
+  val_samples_per_class: 0.42857142857142855
+  test_samples_per_class: 1.0
